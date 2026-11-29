@@ -1,11 +1,16 @@
-<div align="center">
+# RazaID V1.0 - Core Biométrico
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Lanzamiento oficial del motor de identidad biométrica RazaID. Este core proporciona una infraestructura robusta para la gestión de identidades basada en datos biometrizados.
 
-  <h1>Built with AI Studio</h2>
+## Características Core
+- **Identidad de Precisión**: Algoritmos avanzados de reconocimiento.
+- **Seguridad de Grado Militar**: Encriptación de datos sensibles.
+- **Interfaz Fluida**: Experiencia de usuario optimizada para entornos de seguridad.
+- **Multi-Plataforma**: Compatible con diversos sensores y dispositivos.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
-
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Tecnologías
+- **React 19**
+- **Vite**
+- **Tailwind CSS**
+- **Framer Motion** (Animaciones de interfaz)
+- **Gemini Vision Engine** (Simulación de procesamiento)

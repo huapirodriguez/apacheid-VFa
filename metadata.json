@@ -1,0 +1,8 @@
+{
+  "name": "RazaID V1.0",
+  "description": "Core biométrico de alta precisión para identificación y seguridad avanzada.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

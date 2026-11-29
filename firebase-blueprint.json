@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Private operator profile containing PII isolated per owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "lastLoginAt"]
+    },
+    "UserPresence": {
+      "title": "UserPresence",
+      "description": "Public real-time operator presence record without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "activeSection": {
+          "type": "string",
+          "enum": ["credential", "registry", "validator"]
+        },
+        "connectedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastSeenAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "online", "activeSection", "connectedAt", "lastSeenAt"]
+    },
+    "CanineCredential": {
+      "title": "CanineCredential",
+      "description": "Registered canine biometric DNI credential owned by an authenticated operator.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "badgeNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "pedigreeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "breed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "weight": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "age": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ownerDni": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "microchipIso": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 32
+        },
+        "rabiesVaccineDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "veterinarian": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "biometricScore": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["verified", "pending"]
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "badgeNumber",
+        "name",
+        "pedigreeName",
+        "breed",
+        "weight",
+        "location",
+        "age",
+        "ownerName",
+        "ownerDni",
+        "microchipIso",
+        "rabiesVaccineDate",
+        "veterinarian",
+        "biometricScore",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ValidationLog": {
+      "title": "ValidationLog",
+      "description": "Cryptographic verification and seal log tied to a canine credential.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "credentialId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "canineName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["Mi Argentina", "Sello Jurídico-Digital", "Google Wallet", "Escáner Óptico"]
+        },
+        "hash": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "credentialId",
+        "canineName",
+        "channel",
+        "hash",
+        "detail",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Isolated private user profile with email PII."
+    },
+    "/presence/{userId}": {
+      "schema": { "$ref": "#/entities/UserPresence" },
+      "description": "Live connected operator presence records (no PII)."
+    },
+    "/canineCredentials/{credentialId}": {
+      "schema": { "$ref": "#/entities/CanineCredential" },
+      "description": "Canine DNI credentials owned and managed by authenticated operators."
+    },
+    "/validationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ValidationLog" },
+      "description": "Verification and seal logs referencing canineCredentials."
+    }
+  }
+}
